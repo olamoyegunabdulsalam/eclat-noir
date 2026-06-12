@@ -1,0 +1,4311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ÉCLAT NOIR — Luxury Fragrance Maison</title>
+  <meta name="description"
+    content="ÉCLAT NOIR — Rare ingredients, singular vision. A luxury fragrance maison crafting olfactory masterpieces for those who refuse the ordinary." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #FAF8F3;
+      --surface: #FFFFFF;
+      --text: #1F1F1F;
+
+      --gold: #C9A86A;
+      --gold-light: #E0C98A;
+
+      --muted: #777777;
+      --muted-dark: #555555;
+
+      --border: rgba(201, 168, 106, 0.15);
+      --border-light: rgba(0, 0, 0, 0.08);
+
+      --serif: 'Cormorant Garamond', serif;
+      --sans: 'Inter', system-ui, sans-serif;
+
+      --ease-silk: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    body.nav-open {
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      border: none;
+      background: none;
+      font-family: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* ─── SCROLLBAR ────────────────────────────────────────── */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    /* ─── UTILITIES ────────────────────────────────────────── */
+    .container {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    .gold {
+      color: var(--gold);
+    }
+
+    .serif {
+      font-family: var(--serif);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.9s var(--ease-expo), transform 0.9s var(--ease-expo);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-60px);
+      transition: opacity 0.9s var(--ease-expo), transform 0.9s var(--ease-expo);
+    }
+
+    .reveal-left.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(60px);
+      transition: opacity 0.9s var(--ease-expo), transform 0.9s var(--ease-expo);
+    }
+
+    .reveal-right.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    [data-delay="1"] {
+      transition-delay: 0.1s;
+    }
+
+    [data-delay="2"] {
+      transition-delay: 0.2s;
+    }
+
+    [data-delay="3"] {
+      transition-delay: 0.3s;
+    }
+
+    [data-delay="4"] {
+      transition-delay: 0.4s;
+    }
+
+    [data-delay="5"] {
+      transition-delay: 0.5s;
+    }
+
+    [data-delay="6"] {
+      transition-delay: 0.6s;
+    }
+
+    .section-label {
+      font-family: var(--sans);
+      font-weight: 400;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--sans);
+      font-weight: 400;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--gold);
+      padding: 16px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.4s;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s var(--ease-silk);
+    }
+
+    .btn-primary:hover::before {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .btn-primary:hover {
+      color: var(--gold);
+    }
+
+    .btn-primary span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--sans);
+      font-weight: 400;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text);
+      border: 1px solid rgba(31, 31, 31, 0.25);
+      padding: 14px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.4s, border-color 0.4s;
+    }
+
+    .btn-outline::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s var(--ease-silk);
+    }
+
+    .btn-outline:hover::before {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .btn-outline:hover {
+      color: var(--bg);
+      border-color: var(--gold);
+    }
+
+    .btn-outline span {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── LOADING SCREEN ───────────────────────────────────── */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      transition: opacity 0.8s var(--ease-silk), visibility 0.8s;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-logo {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: 2.2rem;
+      letter-spacing: 0.5em;
+      color: var(--text);
+      opacity: 0;
+      animation: loaderFade 0.8s 0.2s forwards;
+    }
+
+    .loader-bar-wrap {
+      width: 180px;
+      height: 1px;
+      background: rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    .loader-bar {
+      height: 100%;
+      width: 0;
+      background: var(--gold);
+      animation: loaderBar 1.8s 0.4s var(--ease-expo) forwards;
+    }
+
+    @keyframes loaderFade {
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes loaderBar {
+      to {
+        width: 100%;
+      }
+    }
+
+    /* Loader tagline */
+    .loader-tagline {
+      font-size: 0.58rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0;
+      animation: loaderFade 0.6s 1.2s forwards;
+    }
+
+    /* ─── NAV ──────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0;
+      transition: background 0.5s, padding 0.4s;
+    }
+
+    nav.scrolled {
+      background: rgba(250, 248, 243, 0.96);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 1px 0 var(--border-light);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 48px;
+      transition: padding 0.4s;
+    }
+
+    nav.scrolled .nav-inner {
+      padding: 18px 48px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-inner {
+        padding: 22px 24px !important;
+      }
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 400;
+      letter-spacing: 0.35em;
+      color: var(--text);
+      position: relative;
+      z-index: 1001;
+    }
+
+    .nav-logo em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+
+    @media (max-width: 1024px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    .nav-links a {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-weight: 400;
+      color: var(--muted);
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.3s var(--ease-silk);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--muted);
+      position: relative;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-icon:hover {
+      color: var(--gold);
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 16px;
+      height: 16px;
+      background: var(--gold);
+      border-radius: 50%;
+      font-size: 0.55rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bg);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      width: 28px;
+      position: relative;
+      z-index: 1001;
+    }
+
+    @media (max-width: 1024px) {
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    .hamburger span {
+      display: block;
+      height: 1px;
+      background: var(--text);
+      transition: transform 0.3s, opacity 0.3s, width 0.3s;
+    }
+
+    .hamburger span:nth-child(2) {
+      width: 70%;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+      width: 100%;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* Mobile Nav */
+    .mobile-nav {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s, visibility 0.4s;
+    }
+
+    .mobile-nav.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-nav a {
+      font-family: var(--serif);
+      font-size: 2.5rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      transition: color 0.3s;
+      transform: translateY(20px);
+      transition: color 0.3s, transform 0.4s;
+    }
+
+    .mobile-nav.open a {
+      transform: translateY(0);
+    }
+
+    .mobile-nav a:hover {
+      color: var(--gold);
+    }
+
+    /* ─── HERO ─────────────────────────────────────────────── */
+    #hero {
+      height: 100vh;
+      min-height: 90vh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Hero image — editorial right panel */
+    .hero-img-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 48%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .hero-img-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.04);
+      transition: transform 12s ease;
+    }
+
+    .hero-img-panel::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--bg) 0%, transparent 30%);
+    }
+
+    @media (max-width: 900px) {
+      .hero-img-panel {
+        width: 100%;
+        opacity: 0.18;
+      }
+
+      .hero-img-panel::after {
+        background: none;
+      }
+    }
+
+    .hero-bg-circle {
+      display: none;
+    }
+
+    /* Particles */
+    #particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0;
+      animation: particleFloat linear infinite;
+    }
+
+    @keyframes particleFloat {
+      0% {
+        transform: translateY(100vh) translateX(0);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: var(--op);
+      }
+
+      90% {
+        opacity: var(--op);
+      }
+
+      100% {
+        transform: translateY(-20vh) translateX(var(--drift));
+        opacity: 0;
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 48px;
+      max-width: 640px;
+      text-align: left;
+      margin-left: 0;
+    }
+
+    @media (max-width: 900px) {
+      .hero-content {
+        text-align: center;
+        padding: 0 24px;
+        max-width: 100%;
+      }
+    }
+
+    .hero-eyebrow {
+      font-size: 0.6rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.5s forwards;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-weight: 300;
+      line-height: 0.88;
+      color: var(--text);
+      margin-bottom: 40px;
+    }
+
+    .hero-title .line1 {
+      display: block;
+      font-size: clamp(4.5rem, 10vw, 8.5rem);
+      letter-spacing: -0.02em;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.7s var(--ease-expo) forwards;
+    }
+
+    .hero-title .line2 {
+      display: block;
+      font-size: clamp(4.5rem, 10vw, 8.5rem);
+      letter-spacing: -0.02em;
+      font-style: italic;
+      color: var(--gold);
+      opacity: 0;
+      animation: fadeUp 0.9s 0.85s var(--ease-expo) forwards;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.8rem, 1.4vw, 0.9rem);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 52px;
+      max-width: 380px;
+      line-height: 1.75;
+      opacity: 0;
+      animation: fadeUp 0.8s 1.05s forwards;
+    }
+
+    @media (max-width: 900px) {
+      .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s 1.2s forwards;
+    }
+
+    @media (max-width: 900px) {
+      .hero-cta {
+        justify-content: center;
+      }
+    }
+
+    .hero-bottle {
+      display: none;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      animation: fadeUp 0.8s 1.5s forwards;
+    }
+
+    .hero-scroll span {
+      font-size: 0.55rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0% {
+        transform: scaleY(0);
+        transform-origin: top;
+        opacity: 1;
+      }
+
+      50% {
+        transform: scaleY(1);
+        transform-origin: top;
+        opacity: 1;
+      }
+
+      51% {
+        transform-origin: bottom;
+      }
+
+      100% {
+        transform: scaleY(0);
+        transform-origin: bottom;
+        opacity: 0.3;
+      }
+    }
+
+    .hero-stats {
+      position: absolute;
+      left: 48px;
+      bottom: 48px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-stats {
+        display: none;
+      }
+    }
+
+    .hero-stat-num {
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--text);
+    }
+
+    .hero-stat-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ─── MARQUEE ──────────────────────────────────────────── */
+    .marquee-section {
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      overflow: hidden;
+      padding: 18px 0;
+      background: var(--surface);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marquee 30s linear infinite;
+      width: max-content;
+    }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      padding: 0 48px;
+      white-space: nowrap;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .marquee-dot {
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+
+    @keyframes marquee {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ─── SECTION HEADERS ──────────────────────────────────── */
+    .section-header {
+      margin-bottom: 72px;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-weight: 300;
+      line-height: 1.1;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    /* ─── COLLECTION ───────────────────────────────────────── */
+    #collection {
+      padding: 90px 0;
+      position: relative;
+    }
+
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    @media (max-width: 1024px) {
+      .collection-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .collection-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .frag-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      aspect-ratio: 4/5;
+      transition: transform 0.5s var(--ease-silk);
+    }
+
+    .frag-card:hover {
+      z-index: 2;
+      transform: scale(1.01);
+    }
+
+    .frag-card-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.8s var(--ease-silk);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .frag-card:hover .frag-card-bg {
+      transform: scale(1.06);
+    }
+
+    .frag-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 8, 4, 0.92) 0%, rgba(10, 8, 4, 0.25) 55%, transparent 100%);
+    }
+
+    .frag-card-inner {
+      position: absolute;
+      inset: 0;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .frag-number {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      font-family: var(--serif);
+      font-size: 0.8rem;
+      color: rgba(201, 168, 106, 0.7);
+      letter-spacing: 0.15em;
+    }
+
+    .frag-name {
+      font-family: var(--serif);
+      font-size: 1.9rem;
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      transition: color 0.3s;
+      color: #fff;
+    }
+
+    .frag-card:hover .frag-name {
+      color: var(--gold-light);
+    }
+
+    .frag-family {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .frag-notes {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      transform: translateY(16px);
+      opacity: 0;
+      transition: transform 0.4s var(--ease-expo), opacity 0.4s;
+    }
+
+    .frag-card:hover .frag-notes {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .frag-note {
+      font-size: 0.58rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid rgba(201, 168, 106, 0.4);
+      color: rgba(255, 255, 255, 0.7);
+      padding: 4px 10px;
+    }
+
+    .frag-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .frag-price {
+      font-family: serif;
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: #fff;
+    }
+
+    .frag-size {
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .frag-btn {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #1a1208;
+      background: var(--gold);
+      padding: 10px 20px;
+      transform: translateY(8px);
+      opacity: 0;
+      transition: transform 0.4s var(--ease-expo) 0.05s, opacity 0.4s 0.05s, background 0.3s, color 0.3s;
+    }
+
+    .frag-card:hover .frag-btn {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .frag-btn:hover {
+      background: #fff;
+    }
+
+    /* Card image backgrounds via Unsplash */
+    .frag-card:nth-child(1) .frag-card-bg {
+      background-image: url('images/Velvet-noir.png');
+    }
+
+    .frag-card:nth-child(2) .frag-card-bg {
+      background-image: url('images/Jardin-mystère.png');
+    }
+
+    .frag-card:nth-child(3) .frag-card-bg {
+      background-image: url('images/Golden-ember.png');
+    }
+
+    .frag-card:nth-child(4) .frag-card-bg {
+      background-image: url('images/Midnight-oud.png');
+    }
+
+    .frag-card:nth-child(5) .frag-card-bg {
+      background-image: url('images/Sahara-essence.png');
+    }
+
+    .frag-card:nth-child(6) .frag-card-bg {
+      background-image: url('images/Ivory-bloom.png');
+    }
+
+
+    /* ─── STORY SECTION ────────────────────────────────────── */
+    #story {
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .story-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+      }
+    }
+
+    .story-text .section-label {
+      margin-bottom: 32px;
+    }
+
+    .story-heading {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      line-height: 1.15;
+      margin-bottom: 32px;
+    }
+
+    .story-heading em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .story-body {
+      font-size: 0.95rem;
+      line-height: 1.9;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 24px;
+    }
+
+    .story-signature {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.6rem;
+      color: var(--gold);
+      margin-top: 40px;
+    }
+
+    .story-visual {
+      position: relative;
+    }
+
+    .story-img-wrap {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+    }
+
+    .story-img-bg {
+      width: 100%;
+      height: 100%;
+      background: url('images/perfumer.png') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-accent {
+      position: absolute;
+      top: -24px;
+      right: -24px;
+      width: 120px;
+      height: 120px;
+      border: 1px solid var(--border);
+      pointer-events: none;
+    }
+
+    .story-accent2 {
+      position: absolute;
+      bottom: -24px;
+      left: -24px;
+      width: 80px;
+      height: 80px;
+      border: 1px solid var(--border);
+      pointer-events: none;
+    }
+
+    .story-stat-row {
+      display: flex;
+      gap: 48px;
+      margin-top: 48px;
+    }
+
+    @media (max-width: 600px) {
+      .story-stat-row {
+        gap: 24px;
+      }
+    }
+
+    .story-stat-n {
+      font-family: var(--serif);
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: var(--text);
+    }
+
+    .story-stat-l {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .counter {
+      display: inline-block;
+    }
+
+    /* ─── BESTSELLERS ──────────────────────────────────────── */
+    #bestsellers {
+      padding: 140px 0;
+    }
+
+    .bestsellers-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 72px;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 1200px) {
+      .prod-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 800px) {
+      .prod-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .prod-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .prod-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      transition: transform 0.4s var(--ease-silk), box-shadow 0.4s;
+    }
+
+    .prod-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+    }
+
+    .prod-img {
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .prod-img-bg {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s var(--ease-silk);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .prod-card:hover .prod-img-bg {
+      transform: scale(1.05);
+    }
+
+    .prod-actions {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transform: translateX(16px);
+      opacity: 0;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .prod-card:hover .prod-actions {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .prod-action-btn {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      transition: color 0.3s, background 0.3s;
+      border: 1px solid var(--border-light);
+    }
+
+    .prod-action-btn:hover {
+      color: var(--gold);
+      background: #fff;
+    }
+
+    .prod-action-btn.active {
+      color: var(--gold);
+    }
+
+    .prod-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      font-weight: 400;
+    }
+
+    .badge-new {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .badge-sold {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .badge-low {
+      background: rgba(160, 50, 50, 0.9);
+      color: #fff;
+    }
+
+    .prod-info {
+      padding: 20px;
+    }
+
+    .prod-name {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 300;
+      margin-bottom: 4px;
+      transition: color 0.3s;
+    }
+
+    .prod-card:hover .prod-name {
+      color: var(--gold);
+    }
+
+    .prod-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .prod-stars {
+      display: flex;
+      gap: 2px;
+      margin-bottom: 12px;
+    }
+
+    .star {
+      color: var(--gold);
+      font-size: 0.7rem;
+    }
+
+    .star.empty {
+      color: rgba(201, 168, 106, 0.3);
+    }
+
+    .prod-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .prod-price {
+      font-family: serif;
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: var(--gold);
+    }
+
+    .prod-qty {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      border: 1px solid var(--border);
+    }
+
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--muted);
+      transition: color 0.3s, background 0.3s;
+    }
+
+    .qty-btn:hover {
+      color: var(--gold);
+      background: rgba(201, 168, 106, 0.05);
+    }
+
+    .qty-val {
+      width: 32px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 300;
+    }
+
+    .prod-cart-btn {
+      flex: 1;
+      padding: 10px 16px;
+      background: var(--gold);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #fff;
+      font-family: var(--sans);
+      font-weight: 400;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .prod-cart-btn:hover {
+      background: var(--text);
+      color: #fff;
+    }
+
+    .inventory-bar-wrap {
+      margin-top: 10px;
+    }
+
+    .inventory-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .inventory-bar {
+      height: 2px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .inventory-fill {
+      height: 100%;
+      background: var(--gold);
+    }
+
+    /* Product image backgrounds with real photos */
+    .p1 {
+      background: url('images/Velvet-noir.png') center/cover;
+    }
+
+    .p2 {
+      background: url('images/Jardin-mystère.png') center/cover;
+    }
+
+    .p3 {
+      background: url('images/Golden-ember.png') center/cover;
+    }
+
+    .p4 {
+      background: url('images/Ivory-bloom.png') center/cover;
+    }
+
+    /* ─── SCENT FINDER ─────────────────────────────────────── */
+    #scentfinder {
+      padding: 160px 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .finder-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .finder-title {
+      margin-bottom: 16px;
+    }
+
+    .finder-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 64px;
+    }
+
+    .finder-steps {
+      position: relative;
+    }
+
+    .finder-step {
+      display: none;
+    }
+
+    .finder-step.active {
+      display: block;
+    }
+
+    .finder-step-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 32px;
+    }
+
+    .finder-question {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 300;
+      margin-bottom: 48px;
+      line-height: 1.3;
+    }
+
+    .finder-options {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .finder-option {
+      padding: 16px 28px;
+      border: 1px solid var(--border-light);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: all 0.3s;
+      font-family: var(--sans);
+      background: var(--bg);
+    }
+
+    .finder-option:hover,
+    .finder-option.selected {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201, 168, 106, 0.04);
+    }
+
+    .finder-progress {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 48px;
+    }
+
+    .fp-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.15);
+      transition: background 0.3s;
+    }
+
+    .fp-dot.active {
+      background: var(--gold);
+    }
+
+    .finder-result {
+      display: none;
+      padding: 56px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .finder-result.show {
+      display: block;
+    }
+
+    .result-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .finder-product-image {
+      width: 220px;
+      margin: 0 auto 20px;
+    }
+
+    .finder-product-image img {
+      width: 100%;
+      display: block;
+      border-radius: 16px;
+      object-fit: cover;
+    }
+
+    .result-name {
+      font-family: var(--serif);
+      font-size: 3rem;
+      font-weight: 300;
+      margin-bottom: 16px;
+    }
+
+    .result-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ─── PHILOSOPHY ───────────────────────────────────────── */
+    #philosophy {
+      padding: 160px 0;
+      text-align: center;
+      position: relative;
+    }
+
+    .philosophy-quote {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-style: italic;
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      line-height: 1.4;
+      max-width: 820px;
+      margin: 0 auto 40px;
+      color: var(--text);
+    }
+
+    .philosophy-author {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .philosophy-divider {
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      margin: 64px auto;
+    }
+
+    .philosophy-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 80px;
+    }
+
+    @media (max-width: 768px) {
+      .philosophy-pillars {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pillar {
+      padding: 56px 40px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+
+    .pillar:hover {
+      background: #fff;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.05);
+    }
+
+    .pillar-icon {
+      font-size: 2rem;
+      margin-bottom: 24px;
+      color: var(--gold);
+    }
+
+    .pillar-name {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 300;
+      margin-bottom: 16px;
+    }
+
+    .pillar-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* ─── TESTIMONIALS ─────────────────────────────────────── */
+    #testimonials {
+      padding: 140px 0;
+      overflow: hidden;
+    }
+
+    .testi-header {
+      margin-bottom: 72px;
+    }
+
+    .testi-track-wrap {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .testi-track {
+      display: flex;
+      gap: 24px;
+      transition: transform 0.6s var(--ease-expo);
+    }
+
+    .testi-card {
+      min-width: 400px;
+      padding: 48px;
+      border: 1px solid var(--border-light);
+      background: var(--surface);
+      position: relative;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    @media (max-width: 500px) {
+      .testi-card {
+        min-width: 300px;
+        padding: 32px;
+      }
+    }
+
+    .testi-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.06);
+    }
+
+    .testi-quote-icon {
+      font-family: var(--serif);
+      font-size: 4rem;
+      line-height: 1;
+      color: var(--gold);
+      opacity: 0.4;
+      margin-bottom: 24px;
+    }
+
+    .testi-text {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--text);
+      margin-bottom: 32px;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .testi-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, #8a6030 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .testi-name {
+      font-weight: 400;
+      font-size: 0.85rem;
+      margin-bottom: 2px;
+    }
+
+    .testi-loc {
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .testi-controls {
+      display: flex;
+      gap: 16px;
+      margin-top: 48px;
+      align-items: center;
+    }
+
+    .testi-btn {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      transition: all 0.3s;
+    }
+
+    .testi-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201, 168, 106, 0.05);
+    }
+
+    .testi-dots {
+      display: flex;
+      gap: 8px;
+      margin-left: 16px;
+    }
+
+    .testi-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.15);
+      transition: background 0.3s, width 0.3s;
+    }
+
+    .testi-dot.active {
+      background: var(--gold);
+      width: 24px;
+      border-radius: 3px;
+    }
+
+    /* ─── JOURNAL ──────────────────────────────────────────── */
+    #journal {
+      padding: 140px 0;
+    }
+
+    .journal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-top: 72px;
+    }
+
+    @media (max-width: 768px) {
+      .journal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .journal-featured {
+      grid-row: span 2;
+    }
+
+    @media (max-width: 768px) {
+      .journal-featured {
+        grid-row: span 1;
+      }
+    }
+
+    .journal-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .journal-card-img {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+
+    .journal-featured .journal-card-img {
+      aspect-ratio: 4/5;
+    }
+
+    @media (max-width: 768px) {
+      .journal-featured .journal-card-img {
+        aspect-ratio: 4/3;
+      }
+    }
+
+    .journal-img-bg {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s var(--ease-silk);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .journal-card:hover .journal-img-bg {
+      transform: scale(1.05);
+    }
+
+    .j1 {
+      background: url('images/journal\ \(1\).png') center/cover;
+    }
+
+    .j2 {
+      background: url('images/journal\ \(2\).png') center/cover;
+    }
+
+    .j3 {
+      background: url('images/journal.png') center/cover;
+    }
+
+    .journal-card-content {
+      padding: 28px 0;
+    }
+
+    .journal-cat {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .journal-title {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 300;
+      line-height: 1.3;
+      margin-bottom: 12px;
+      transition: color 0.3s;
+    }
+
+    .journal-featured .journal-title {
+      font-size: 2rem;
+    }
+
+    .journal-card:hover .journal-title {
+      color: var(--gold);
+    }
+
+    .journal-excerpt {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .journal-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted-dark);
+    }
+
+    .journal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 16px;
+      transition: gap 0.3s;
+    }
+
+    .journal-link:hover {
+      gap: 16px;
+    }
+
+    .journal-link-arrow {
+      transition: transform 0.3s;
+    }
+
+    /* ─── NEWSLETTER ───────────────────────────────────────── */
+    #newsletter {
+      padding: 160px 0;
+      text-align: center;
+      background: var(--text);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Override text colors for dark newsletter section */
+    #newsletter .section-label {
+      color: var(--gold);
+    }
+
+    #newsletter .section-label::before {
+      background: var(--gold);
+    }
+
+    #newsletter .section-title {
+      color: #FAF8F3;
+    }
+
+    #newsletter .section-title em {
+      color: var(--gold);
+    }
+
+    #newsletter .nl-subtitle {
+      color: rgba(250, 248, 243, 0.6);
+    }
+
+    #newsletter .nl-perk {
+      color: rgba(250, 248, 243, 0.5);
+    }
+
+    .nl-deco {
+      position: absolute;
+      font-family: var(--serif);
+      font-size: 20rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.03);
+      user-select: none;
+      pointer-events: none;
+      letter-spacing: -0.05em;
+      white-space: nowrap;
+    }
+
+    .nl-deco-top {
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .nl-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .nl-title {
+      margin-bottom: 16px;
+    }
+
+    .nl-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 56px;
+    }
+
+    .nl-form {
+      display: flex;
+      gap: 0;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .nl-input {
+      flex: 1;
+      padding: 18px 24px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-right: none;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      color: #FAF8F3;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .nl-input::placeholder {
+      color: rgba(250, 248, 243, 0.35);
+    }
+
+    .nl-input:focus {
+      border-color: var(--gold);
+    }
+
+    .nl-submit {
+      padding: 18px 28px;
+      background: var(--gold);
+      font-family: var(--sans);
+      font-weight: 400;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #1a1208;
+      transition: background 0.3s, color 0.3s;
+      white-space: nowrap;
+    }
+
+    .nl-submit:hover {
+      background: var(--gold-light);
+    }
+
+    .nl-perks {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .nl-perk {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nl-perk::before {
+      content: '✦';
+      color: var(--gold);
+      font-size: 0.5rem;
+    }
+
+    /* ─── FOOTER ───────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 100px 0 48px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 80px;
+    }
+
+    @media (max-width: 1024px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .footer-brand-logo {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 300;
+      letter-spacing: 0.35em;
+      margin-bottom: 20px;
+    }
+
+    .footer-brand-logo em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .footer-tagline {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 280px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .footer-social {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      transition: all 0.3s;
+    }
+
+    .footer-social:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201, 168, 106, 0.05);
+    }
+
+    .footer-col-title {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .footer-links a {
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--muted-dark);
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-legal a {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--muted-dark);
+      transition: color 0.3s;
+    }
+
+    .footer-legal a:hover {
+      color: var(--muted);
+    }
+
+    /* ─── CART DRAWER ──────────────────────────────────────── */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
+    }
+
+    .cart-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 440px;
+      max-width: 100%;
+      background: var(--bg);
+      z-index: 2001;
+      border-left: 1px solid var(--border-light);
+      transform: translateX(100%);
+      transition: transform 0.5s var(--ease-expo);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .cart-header {
+      padding: 32px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-title {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 300;
+    }
+
+    .cart-close {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      transition: color 0.3s;
+    }
+
+    .cart-close:hover {
+      color: var(--text);
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 32px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 80px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item-img {
+      width: 100px;
+      height: 100px;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background: #f0ece4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-light);
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-name {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 300;
+      margin-bottom: 4px;
+    }
+
+    .cart-item-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .cart-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-item-price {
+      font-family: serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+    }
+
+    .cart-item-remove {
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted-dark);
+      transition: color 0.3s;
+    }
+
+    .cart-item-remove:hover {
+      color: var(--text);
+    }
+
+    .cart-footer {
+      padding: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .cart-total-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .cart-total-val {
+      font-family: serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--gold);
+    }
+
+    .cart-checkout {
+      width: 100%;
+      padding: 18px;
+      background: var(--gold);
+      font-family: var(--sans);
+      font-weight: 400;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .cart-checkout:hover {
+      background: var(--text);
+      color: #fff;
+    }
+
+    .checkout-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .checkout-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .checkout-modal {
+      width: min(1100px, 100%);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      background: var(--bg);
+      border-radius: 28px;
+      box-shadow: 0 40px 120px rgba(0, 0, 0, 0.22);
+      position: relative;
+      padding: 32px;
+    }
+
+    .checkout-close {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--muted);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .checkout-close:hover {
+      background: var(--gold);
+      color: var(--bg);
+    }
+
+    .checkout-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .checkout-header h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 2.5vw, 2.6rem);
+      font-weight: 300;
+      margin-bottom: 8px;
+    }
+
+    .checkout-step {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .checkout-body {
+      display: grid;
+      grid-template-columns: 1fr 0.95fr;
+      gap: 28px;
+    }
+
+    .checkout-left,
+    .checkout-right {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 26px;
+    }
+
+    .checkout-left form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted-dark);
+    }
+
+    .checkout-left input,
+    .checkout-left textarea,
+    .checkout-left select {
+      width: 100%;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(250, 248, 243, 0.9);
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    .checkout-left textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 18px;
+      background: var(--gold);
+      color: #1a1208;
+      font-family: var(--sans);
+      font-weight: 400;
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      border-radius: 16px;
+      transition: background 0.3s;
+    }
+
+    .checkout-btn:hover {
+      background: #b18f4d;
+    }
+
+    .checkout-right h2 {
+      margin-bottom: 28px;
+    }
+
+    .checkout-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .checkout-item img {
+      width: 80px;
+      height: 80px;
+      border-radius: 18px;
+      object-fit: cover;
+    }
+
+    .checkout-item h4 {
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .checkout-item p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .summary-row.total {
+      margin-top: 26px;
+      font-weight: 500;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .checkout-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ─── PRODUCT MODAL ────────────────────────────────────── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: rgba(0, 0, 0, 0.8);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      background: var(--bg);
+      max-width: 860px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: translateY(32px);
+      opacity: 0;
+      transition: transform 0.4s var(--ease-expo), opacity 0.4s;
+    }
+
+    .modal-overlay.open .modal {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .modal-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @media (max-width: 700px) {
+      .modal-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .modal-img {
+      aspect-ratio: 3/4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .modal-sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-family: var(--serif);
+      font-size: 2.4rem;
+      font-weight: 300;
+      margin-bottom: 8px;
+    }
+
+    .modal-price {
+      font-family: serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .modal-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+
+    .modal-notes-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted-dark);
+      margin-bottom: 12px;
+    }
+
+    .modal-notes-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .modal-note {
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 14px;
+    }
+
+    .modal-size-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .size-btn {
+      padding: 10px 18px;
+      border: 1px solid var(--border);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      font-family: var(--sans);
+      transition: all 0.3s;
+    }
+
+    .size-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .size-btn:hover {
+      border-color: rgba(201, 168, 106, 0.5);
+      color: rgba(201, 168, 106, 0.8);
+    }
+
+    .modal-add-btn {
+      width: 100%;
+      padding: 18px;
+      background: var(--gold);
+      font-family: var(--sans);
+      font-weight: 400;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .modal-add-btn:hover {
+      background: var(--text);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      background: rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      transition: all 0.3s;
+      z-index: 1;
+    }
+
+    .modal-close:hover {
+      background: rgba(0, 0, 0, 0.1);
+      color: var(--text);
+    }
+
+    .modal-overlay {
+      position: fixed;
+    }
+
+    .modal {
+      position: relative;
+    }
+
+    /* ─── SEARCH ───────────────────────────────────────────── */
+    .search-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 4000;
+      background: rgba(250, 248, 243, 0.98);
+      backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
+    }
+
+    .search-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .search-inner {
+      width: 100%;
+      max-width: 700px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .search-close {
+      position: absolute;
+      top: 32px;
+      right: 32px;
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      transition: all 0.3s;
+    }
+
+    .search-close:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .search-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 32px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      border-bottom: 1px solid var(--border-light);
+      transition: border-color 0.3s;
+    }
+
+    .search-input-wrap:focus-within {
+      border-color: var(--gold);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 20px 0;
+      background: none;
+      font-family: var(--serif);
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--text);
+      border: none;
+      outline: none;
+      text-align: center;
+    }
+
+    .search-input::placeholder {
+      color: rgba(31, 31, 31, 0.2);
+    }
+
+    .search-suggestions {
+      margin-top: 40px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .search-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border: 1px solid var(--border-light);
+      color: var(--muted);
+      transition: all 0.3s;
+    }
+
+    .search-tag:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ─── TOAST ────────────────────────────────────────────── */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--gold);
+      color: var(--black);
+      padding: 16px 32px;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 400;
+      z-index: 5000;
+      opacity: 0;
+      transition: transform 0.4s var(--ease-expo), opacity 0.4s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ─── GRAIN TEXTURE OVERLAY ──────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 128px 128px;
+      opacity: 0.4;
+    }
+
+    /* ─── PROD INFO SPACING ──────────────────────────────────── */
+    .prod-info {
+      padding: 20px;
+    }
+
+    /* ─── FOOTER SOCIAL HOVER ────────────────────────────────── */
+    .footer-social:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201, 168, 106, 0.05);
+    }
+
+    /* ─── SUBTLE SECTION DIVIDERS ────────────────────────────── */
+    #collection {
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    #philosophy {
+      background: var(--surface);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    #journal {
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    /* ─── HERO CONTENT POSITIONING ───────────────────────────── */
+    @media (min-width: 901px) {
+      #hero {
+        justify-content: flex-start;
+      }
+
+      .hero-content {
+        margin-left: max(48px, calc(50% - 640px));
+      }
+    }
+
+    /* ─── RESPONSIVE EXTRAS ──────────────────────────────────── */
+    @media (max-width: 768px) {
+      #collection {
+        padding: 80px 0;
+      }
+
+      #story {
+        padding: 80px 0;
+      }
+
+      #bestsellers {
+        padding: 80px 0;
+      }
+
+      #scentfinder {
+        padding: 80px 0;
+      }
+
+      #philosophy {
+        padding: 80px 0;
+      }
+
+      #testimonials {
+        padding: 80px 0;
+      }
+
+      #journal {
+        padding: 80px 0;
+      }
+
+      #newsletter {
+        padding: 80px 0;
+      }
+
+      footer {
+        padding: 60px 0 40px;
+      }
+
+      .section-header {
+        margin-bottom: 48px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-logo">ÉCLAT NOIR</div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar"></div>
+    </div>
+    <p class="loader-tagline">Maison de Parfums · Paris</p>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ══ NAV ══════════════════════════════════════════════════ -->
+  <nav id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo"><em>É</em>CLAT NOIR</a>
+      <ul class="nav-links">
+        <li><a href="#collection">Collection</a></li>
+        <li><a href="#story">Maison</a></li>
+        <li><a href="#bestsellers">Shop</a></li>
+        <li><a href="#scentfinder">Scent Finder</a></li>
+        <li><a href="#journal">Journal</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="nav-icon" id="searchBtn" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+        </button>
+        <button class="nav-icon" id="cartBtn" aria-label="Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#collection" class="mobile-link">Collection</a>
+    <a href="#story" class="mobile-link">Maison</a>
+    <a href="#bestsellers" class="mobile-link">Shop</a>
+    <a href="#scentfinder" class="mobile-link">Scent Finder</a>
+    <a href="#journal" class="mobile-link">Journal</a>
+  </div>
+
+  <!-- ══ HERO ══════════════════════════════════════════════════ -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <!-- Editorial image panel -->
+    <div class="hero-img-panel">
+      <img src="images/hero.png" alt="Luxury perfume" />
+    </div>
+    <div id="particles"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">Maison de Parfums · Paris · Est. 1994</p>
+      <h1 class="hero-title">
+        <span class="line1">L'ART DU</span>
+        <span class="line2">Mystère</span>
+      </h1>
+      <p class="hero-subtitle">Rare ingredients, singular vision. Fragrances that tell stories only the skin can
+        whisper.</p>
+      <div class="hero-cta">
+        <a href="#collection" class="btn-primary"><span>Explore Collection</span></a>
+        <a href="#scentfinder" class="btn-outline"><span>Find Your Scent</span></a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num"><span class="counter" data-target="30">0</span>+</div>
+        <div class="hero-stat-label">Rare Ingredients</div>
+      </div>
+      <div>
+        <div class="hero-stat-num"><span class="counter" data-target="18">0</span></div>
+        <div class="hero-stat-label">Signature Fragrances</div>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span>Discover</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-section">
+    <div class="marquee-track" id="marqueeTrack">
+      <div class="marquee-item">Eau de Parfum <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Extrait de Parfum <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Rare Oud <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Ambergris <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Iris Pallida <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Orris Root <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Tahitian Vanilla <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Saffron <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Bulgarian Rose <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Mysore Sandalwood <span class="marquee-dot">✦</span></div>
+      <!-- Duplicate for seamless loop -->
+      <div class="marquee-item">Eau de Parfum <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Extrait de Parfum <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Rare Oud <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Ambergris <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Iris Pallida <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Orris Root <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Tahitian Vanilla <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Saffron <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Bulgarian Rose <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Mysore Sandalwood <span class="marquee-dot">✦</span></div>
+    </div>
+  </div>
+
+  <!-- ══ COLLECTION ════════════════════════════════════════════ -->
+  <section id="collection">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label reveal">Signature Collection</div>
+        <h2 class="section-title reveal" data-delay="2">
+          Six <em>Olfactory</em><br>Masterworks
+        </h2>
+      </div>
+    </div>
+    <div class="collection-grid" id="collectionGrid"></div>
+  </section>
+
+  <!-- ══ STORY ══════════════════════════════════════════════════ -->
+  <section id="story">
+    <div class="story-bg"></div>
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-text">
+          <div class="section-label">The Maison</div>
+          <h2 class="story-heading">
+            Born in the <em>shadows</em><br>of Grasse, perfected<br>in Paris
+          </h2>
+          <p class="story-body">
+            In 1994, master perfumer Isabelle Moreau descended into the ancient distillation caves beneath the lavender
+            fields of Grasse with a singular obsession: to capture the ineffable moment between dusk and darkness — that
+            suspended breath when the world holds still.
+          </p>
+          <p class="story-body">
+            Three decades later, ÉCLAT NOIR remains uncompromisingly independent. We source our ingredients from a
+            network of devoted farmers across six continents. Every formula is composed by hand in our Paris atelier,
+            every bottle filled to the precise weight of intention.
+          </p>
+          <p class="story-signature">— Isabelle Moreau, Fondatrice</p>
+          <div class="story-stat-row">
+            <div>
+              <div class="story-stat-n"><span class="counter" data-target="30">0</span> yrs</div>
+              <div class="story-stat-l">Of Craft</div>
+            </div>
+            <div>
+              <div class="story-stat-n"><span class="counter" data-target="6">0</span></div>
+              <div class="story-stat-l">Continents</div>
+            </div>
+            <div>
+              <div class="story-stat-n"><span class="counter" data-target="140">0</span>+</div>
+              <div class="story-stat-l">Awards</div>
+            </div>
+          </div>
+        </div>
+        <div class="story-visual-right">
+          <div class="story-accent"></div>
+          <div class="story-img-wrap">
+            <div class="story-img-bg">
+            </div>
+          </div>
+          <div class="story-accent2"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ BESTSELLERS ════════════════════════════════════════════ -->
+  <section id="bestsellers">
+    <div class="container">
+      <div class="bestsellers-header">
+        <div>
+          <div class="section-label reveal">Most Coveted</div>
+          <h2 class="section-title reveal" data-delay="2">Best<em>sellers</em></h2>
+        </div>
+        <a href="#collection" class="btn-outline reveal" data-delay="3"><span>View All</span></a>
+      </div>
+      <div class="prod-grid" id="prodGrid"></div>
+    </div>
+  </section>
+
+  <!-- ══ SCENT FINDER ═══════════════════════════════════════════ -->
+  <section id="scentfinder">
+    <div class="container">
+      <div class="finder-inner">
+        <div class="section-label reveal" style="justify-content:center;">Personalisation</div>
+        <h2 class="section-title finder-title reveal" data-delay="1" style="text-align:center;">
+          Your <em>Perfect</em> Scent<br>Awaits Discovery
+        </h2>
+        <p class="finder-subtitle reveal" data-delay="2">Answer three intuitive questions. We'll match you with the
+          fragrance composed for exactly who you are.</p>
+
+        <div class="finder-steps reveal" data-delay="3">
+          <div class="finder-step active" id="step1">
+            <p class="finder-step-label">Step 1 of 3 — Mood</p>
+            <p class="finder-question">How do you wish to feel today?</p>
+            <div class="finder-options">
+              <button class="finder-option" data-value="seductive">Seductive</button>
+              <button class="finder-option" data-value="serene">Serene</button>
+              <button class="finder-option" data-value="bold">Commanding</button>
+              <button class="finder-option" data-value="mysterious">Mysterious</button>
+            </div>
+            <div class="finder-progress">
+              <div class="fp-dot active"></div>
+              <div class="fp-dot"></div>
+              <div class="fp-dot"></div>
+            </div>
+          </div>
+
+          <div class="finder-step" id="step2">
+            <p class="finder-step-label">Step 2 of 3 — Occasion</p>
+            <p class="finder-question">Where will you wear this?</p>
+            <div class="finder-options">
+              <button class="finder-option" data-value="evening">An Evening Affair</button>
+              <button class="finder-option" data-value="daily">Daily Ritual</button>
+              <button class="finder-option" data-value="special">A Special Memory</button>
+              <button class="finder-option" data-value="travel">Distant Horizons</button>
+            </div>
+            <div class="finder-progress">
+              <div class="fp-dot"></div>
+              <div class="fp-dot active"></div>
+              <div class="fp-dot"></div>
+            </div>
+          </div>
+
+          <div class="finder-step" id="step3">
+            <p class="finder-step-label">Step 3 of 3 — Notes</p>
+            <p class="finder-question">Which element speaks to you?</p>
+            <div class="finder-options">
+              <button class="finder-option" data-value="wood">Dark Woods</button>
+              <button class="finder-option" data-value="floral">Rare Florals</button>
+              <button class="finder-option" data-value="spice">Exotic Spice</button>
+              <button class="finder-option" data-value="amber">Warm Amber</button>
+            </div>
+            <div class="finder-progress">
+              <div class="fp-dot"></div>
+              <div class="fp-dot"></div>
+              <div class="fp-dot active"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Result -->
+        <div class="finder-result reveal" id="finderResult">
+          <p class="result-label">Your Fragrance Profile</p>
+          <div class="finder-product-image">
+            <img id="resultImage" src="" alt="">
+          </div>
+          <h3 class="result-name serif" id="resultName"></h3>
+          <p class="result-desc" id="resultDesc"></p>
+          <div class="result-actions">
+            <button class="btn-primary" id="resultCartBtn"><span>Add to Cart — <span
+                  id="resultPrice"></span></span></button>
+            <button class="btn-outline" id="restartFinder"><span>Start Again</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PHILOSOPHY ════════════════════════════════════════════ -->
+  <section id="philosophy">
+    <div class="container">
+      <blockquote class="philosophy-quote reveal">
+        "Perfume is the art that makes memory speak. We do not create fragrances — we compose the architecture of
+        feeling."
+      </blockquote>
+      <p class="philosophy-author reveal" data-delay="2">Isabelle Moreau · Master Perfumer</p>
+      <div class="philosophy-divider reveal" data-delay="3"></div>
+      <div class="philosophy-pillars">
+        <div class="pillar reveal" data-delay="1">
+          <div class="pillar-icon">◈</div>
+          <h3 class="pillar-name serif">Rare Provenance</h3>
+          <p class="pillar-text">Every ingredient travels to our Paris atelier from its singular origin. Oud from the
+            Assam forests. Iris from the Florentine hills. Ambergris reclaimed from the Atlantic shore.</p>
+        </div>
+        <div class="pillar reveal" data-delay="3">
+          <div class="pillar-icon">◉</div>
+          <h3 class="pillar-name serif">Absolute Integrity</h3>
+          <p class="pillar-text">We refuse synthetic shortcuts. Our formulas evolve on skin the way a great wine evolves
+            — with time, oxygen, and the warmth of the person who chose them.</p>
+        </div>
+        <div class="pillar reveal" data-delay="5">
+          <div class="pillar-icon">◇</div>
+          <h3 class="pillar-name serif">Singular Vision</h3>
+          <p class="pillar-text">ÉCLAT NOIR has never followed a trend and never will. Each composition is born from
+            obsession, refined over years, and released only when perfect.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TESTIMONIALS ═══════════════════════════════════════════ -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="testi-header">
+        <div class="section-label reveal">Worn & Adored</div>
+        <h2 class="section-title reveal" data-delay="2">What They <em>Say</em></h2>
+      </div>
+      <div class="testi-track-wrap">
+        <div class="testi-track" id="testiTrack"></div>
+      </div>
+      <div class="testi-controls">
+        <button class="testi-btn" id="testiPrev" aria-label="Previous">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+        <button class="testi-btn" id="testiNext" aria-label="Next">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+        <div class="testi-dots" id="testiDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ JOURNAL ════════════════════════════════════════════════ -->
+  <section id="journal">
+    <div class="container">
+      <div class="section-label reveal">The Journal</div>
+      <h2 class="section-title reveal" data-delay="2"><em>Stories</em> Worth<br>Wearing</h2>
+      <div class="journal-grid">
+        <div class="journal-card journal-featured reveal-left">
+          <div class="journal-card-img">
+            <div class="journal-img-bg j1">
+            </div>
+          </div>
+          <div class="journal-card-content">
+            <p class="journal-cat">Olfactory Art</p>
+            <h3 class="journal-title serif">The Secret Life of Oud: A Journey Through the Forests of Assam</h3>
+            <p class="journal-excerpt">Deep within the rainforests of northeastern India, a tree weeps resin in response
+              to infection — and from this wound, the world's most precious ingredient is born. Our sourcing director
+              spent six weeks with the harvesters.</p>
+            <div class="journal-meta"><span>By Isabelle Moreau</span><span>·</span><span>12 min read</span></div>
+            <a href="#" class="journal-link">Read Story <span class="journal-link-arrow">→</span></a>
+          </div>
+        </div>
+        <div class="journal-card reveal-right" data-delay="2">
+          <div class="journal-card-img">
+            <div class="journal-img-bg j2">
+            </div>
+          </div>
+          <div class="journal-card-content">
+            <p class="journal-cat">Craft</p>
+            <h3 class="journal-title serif">How a Single Rose Becomes the Heart of Jardin Mystère</h3>
+            <p class="journal-excerpt">The Bulgarian Rosa Damascena blooms for just three weeks each spring. We harvest
+              ours at dawn.</p>
+            <div class="journal-meta"><span>By Thomas Leroy</span><span>·</span><span>8 min read</span></div>
+            <a href="#" class="journal-link">Read Story <span class="journal-link-arrow">→</span></a>
+          </div>
+        </div>
+        <div class="journal-card reveal-right" data-delay="4">
+          <div class="journal-card-img">
+            <div class="journal-img-bg j3">
+            </div>
+          </div>
+          <div class="journal-card-content">
+            <p class="journal-cat">Lifestyle</p>
+            <h3 class="journal-title serif">The Art of Layering: Building Your Personal Fragrance Wardrobe</h3>
+            <p class="journal-excerpt">Wearing a single fragrance is wearing one note of a symphony. Our perfumer
+              explains the architecture of layering.</p>
+            <div class="journal-meta"><span>By Marie Fontaine</span><span>·</span><span>6 min read</span></div>
+            <a href="#" class="journal-link">Read Story <span class="journal-link-arrow">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ NEWSLETTER ═════════════════════════════════════════════ -->
+  <section id="newsletter">
+    <div class="nl-deco nl-deco-top">✦</div>
+    <div class="container">
+      <div class="nl-inner">
+        <div class="section-label reveal" style="justify-content:center;">Inner Circle</div>
+        <h2 class="section-title nl-title reveal" data-delay="1" style="text-align:center;">
+          Enter the <em>World</em><br>of ÉCLAT NOIR
+        </h2>
+        <p class="nl-subtitle reveal" data-delay="2">
+          Receive private access to new compositions before public release, invitations to exclusive events, and notes
+          from our perfumer's notebook.
+        </p>
+        <div class="reveal" data-delay="3">
+          <div class="nl-form">
+            <input type="email" class="nl-input" id="nlInput" placeholder="Your email address" autocomplete="email" />
+            <button class="nl-submit" id="nlSubmit">Subscribe</button>
+          </div>
+          <div class="nl-perks">
+            <span class="nl-perk">Early Access</span>
+            <span class="nl-perk">Private Events</span>
+            <span class="nl-perk">Complimentary Samples</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ═════════════════════════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-logo"><em>É</em>CLAT NOIR</div>
+          <p class="footer-tagline">A Parisian maison devoted to the architecture of scent. Composed by hand. Worn by
+            the few who refuse to be ordinary.</p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social" aria-label="Instagram">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+              </svg>
+            </a>
+            <a href="#" class="footer-social" aria-label="Pinterest">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.03-2.83l1.23-5.22s-.31-.63-.31-1.56c0-1.46.85-2.55 1.9-2.55.9 0 1.33.67 1.33 1.48 0 .9-.58 2.26-.87 3.52-.25 1.05.52 1.9 1.54 1.9 1.85 0 3.27-1.95 3.27-4.76 0-2.49-1.79-4.23-4.35-4.23-2.96 0-4.7 2.22-4.7 4.52 0 .89.34 1.85.77 2.37.08.1.09.19.07.29l-.29 1.18c-.05.19-.16.23-.36.14-1.39-.65-2.26-2.68-2.26-4.32 0-3.51 2.55-6.73 7.35-6.73 3.86 0 6.86 2.75 6.86 6.42 0 3.83-2.41 6.9-5.76 6.9-1.13 0-2.19-.59-2.55-1.28l-.69 2.59c-.25.96-.93 2.16-1.39 2.89.05.01.1.01.15.01C17.52 22 22 17.52 22 12S17.52 2 12 2z" />
+              </svg>
+            </a>
+            <a href="#" class="footer-social" aria-label="Facebook">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <p class="footer-col-title">The Maison</p>
+          <ul class="footer-links">
+            <li><a href="#">Our Story</a></li>
+            <li><a href="#">Perfumers</a></li>
+            <li><a href="#">Atelier</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Fragrance</p>
+          <ul class="footer-links">
+            <li><a href="#">Collections</a></li>
+            <li><a href="#">Signature Line</a></li>
+            <li><a href="#">Limited Editions</a></li>
+            <li><a href="#">Bespoke Service</a></li>
+            <li><a href="#">Gift Sets</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Client Services</p>
+          <ul class="footer-links">
+            <li><a href="#">Shipping & Returns</a></li>
+            <li><a href="#">Sample Program</a></li>
+            <li><a href="#">Care & Storage</a></li>
+            <li><a href="#">Stockists</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2024 ÉCLAT NOIR. All rights reserved. Composed in Paris.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Cookie Preferences</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="cart-overlay" id="cartOverlay">
+    <div class="cart-drawer" id="cartDrawer">
+      <div class="cart-header">
+        <h2 class="cart-title serif">Your Selection</h2>
+        <button class="cart-close" id="cartClose" aria-label="Close cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p class="cart-empty">Your cart is empty.<br>Allow yourself something extraordinary.</p>
+      </div>
+      <div class="cart-footer" id="cartFooter" style="display:none;">
+        <div class="cart-total-row">
+          <span class="cart-total-label">Total</span>
+          <span class="cart-total-val" id="cartTotal">€0</span>
+        </div>
+        <button class="cart-checkout" id="checkoutBtn">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="modal-inner">
+        <div class="modal-img" id="modalImg"></div>
+        <div class="modal-content">
+          <p class="modal-sub" id="modalSub"></p>
+          <h2 class="modal-title serif" id="modalTitle"></h2>
+          <p class="modal-price" id="modalPrice"></p>
+          <p class="modal-desc" id="modalDesc"></p>
+          <p class="modal-notes-label">Fragrance Notes</p>
+          <div class="modal-notes-row" id="modalNotes"></div>
+          <p class="modal-notes-label">Select Size</p>
+          <div class="modal-size-row" id="modalSizes"></div>
+          <button class="modal-add-btn" id="modalAddBtn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay">
+    <button class="search-close" id="searchClose" aria-label="Close search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <div class="search-inner">
+      <p class="search-label">Search Fragrances</p>
+      <div class="search-input-wrap">
+        <input type="text" class="search-input" id="searchInput" placeholder="Oud, Rose, Vetiver…" autocomplete="off" />
+      </div>
+      <div class="search-suggestions">
+        <button class="search-tag">Oud Collection</button>
+        <button class="search-tag">Floral</button>
+        <button class="search-tag">Wood & Amber</button>
+        <button class="search-tag">Night Fragrances</button>
+        <button class="search-tag">Gift Sets</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT OVERLAY -->
+  <div class="checkout-overlay" id="checkoutOverlay">
+    <div class="checkout-modal">
+      <button class="checkout-close" id="checkoutClose" aria-label="Close checkout">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="checkout-container">
+        <div class="checkout-header">
+          <div>
+            <p class="section-label">Secure Checkout</p>
+            <h2>Complete your order</h2>
+          </div>
+          <span class="checkout-step">Step 1 of 1</span>
+        </div>
+        <div class="checkout-body">
+          <div class="checkout-left">
+            <form id="checkoutForm">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" required>
+              </div>
+              <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" required>
+              </div>
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" required>
+              </div>
+              <div class="form-group">
+                <label>Shipping Address</label>
+                <textarea required></textarea>
+              </div>
+              <div class="form-group">
+                <label>Country</label>
+                <select>
+                  <option>France</option>
+                  <option>United Kingdom</option>
+                  <option>United States</option>
+                  <option>Nigeria</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Delivery Method</label>
+                <select id="shippingMethod">
+                  <option value="25">Standard Delivery (3-5 Days) - €25</option>
+                  <option value="50">Express Delivery (1-2 Days) - €50</option>
+                </select>
+              </div>
+              <button type="submit" class="checkout-btn">Place Order</button>
+            </form>
+          </div>
+          <div class="checkout-right">
+            <h2>Order Summary</h2>
+            <div id="checkoutItems"></div>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="subtotal">€0</span>
+            </div>
+            <div class="summary-row">
+              <span>Shipping</span>
+              <span id="shippingCost">€25</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total</span>
+              <span id="grandTotal">€0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ═══════════════════════════════════════════════
+    //  DATA
+    // ═══════════════════════════════════════════════
+    const fragrances = [
+      {
+        id: 1,
+        name: 'Velours Noir',
+        family: 'Oriental Woody',
+        notes: [ 'Oud Assam', 'Saffron', 'Black Amber' ],
+        price: 310,
+        size: '100ml',
+        desc: 'An opulent descent into darkness. Black oud from the Assam forests melds with threads of Iranian saffron and a base of raw black amber — a fragrance worn like a second skin on moonless nights.',
+        color: 'linear-gradient(135deg, #1a0a2e 0%, #0d0d0d 100%)',
+        badge: null,
+        image: 'images/Velvet-noir.png'
+      },
+      {
+        id: 2,
+        name: 'Jardin Mystère',
+        family: 'Floral Chypre',
+        notes: [ 'Bulgarian Rose', 'Iris Pallida', 'Vetiver' ],
+        price: 265,
+        size: '100ml',
+        desc: 'A clandestine garden at dusk. Bulgarian Rosa Damascena, harvested at the precise moment of bloom, interlaced with the powdery depth of Florentine iris and the cool earth of French vetiver.',
+        color: 'linear-gradient(135deg, #0d1a0d 0%, #0d0d0d 100%)',
+        badge: 'NEW',
+        image: 'images/Jardin-mystère.png'
+      },
+      {
+        id: 3,
+        name: 'Ambre Absolu',
+        family: 'Amber Oriental',
+        notes: [ 'Ambergris', 'Tahitian Vanilla', 'Tonka Bean' ],
+        price: 295,
+        size: '100ml',
+        desc: 'Warmth made tangible. Rare Atlantic ambergris — oceanic, ancient, alive — wrapped in the sweetness of Tahitian vanilla absolute and the warm embrace of tonka bean from Venezuela.',
+        color: 'linear-gradient(135deg, #1a100a 0%, #0d0d0d 100%)',
+        badge: null,
+        image: 'images/Golden-ember.png'
+      },
+      {
+        id: 4,
+        name: 'Brume d\'Azur',
+        family: 'Aquatic Citrus',
+        notes: [ 'Sea Salt', 'Neroli', 'Mysore Sandalwood' ],
+        price: 240,
+        size: '100ml',
+        desc: 'The morning sea before anyone else has arrived. Mediterranean salt air carries neroli from Tunisia, drifting on a base of creamy Mysore sandalwood — effortlessly refined, impossibly clean.',
+        color: 'linear-gradient(135deg, #0a1a1a 0%, #0d0d0d 100%)',
+        badge: null,
+        image: 'images/Midnight-oud.png'
+      },
+      {
+        id: 5,
+        name: 'Encens Sacré',
+        family: 'Woody Incense',
+        notes: [ 'Frankincense', 'Cypriol', 'Labdanum' ],
+        price: 320,
+        size: '100ml',
+        desc: 'Sacred smoke rising in an ancient stone temple. Omani frankincense of exceptional grade, smoke-cured cypriol from the Indian subcontinent, and labdanum resin — meditative, timeless, profound.',
+        color: 'linear-gradient(135deg, #1a1a0a 0%, #0d0d0d 100%)',
+        badge: null,
+        image: 'images/Sahara-essence.png'
+      },
+      {
+        id: 6,
+        name: 'Cuir Impérial',
+        family: 'Leather Fougère',
+        notes: [ 'Birch Tar', 'Castoreum', 'Dark Musk' ],
+        price: 345,
+        size: '100ml',
+        desc: 'The scent of ambition dressed in leather. Raw birch tar from Siberia, rare castoreum, and the deepest dark musk create a fragrance of commanding authority — for those who leave the room changed.',
+        color: 'linear-gradient(135deg, #1a0a0a 0%, #0d0d0d 100%)',
+        badge: 'LIMITED',
+        image: 'images/Ivory-bloom.png'
+      }
+    ];
+
+    const bestsellers = [
+      { ...fragrances[ 0 ], rating: 5, reviews: 284, inventory: 85, badge: 'Best Seller' },
+      { ...fragrances[ 1 ], rating: 5, reviews: 192, inventory: 40, badge: 'New Arrival' },
+      { ...fragrances[ 2 ], rating: 4, reviews: 311, inventory: 100, badge: null },
+      { ...fragrances[ 5 ], rating: 5, reviews: 89, inventory: 12, badge: 'Low Stock' }
+    ];
+
+    const testimonials = [
+      { text: "I have worn fragrance for thirty years. Velours Noir is the first time I have felt truly understood by a bottle. It is not a scent. It is a companion.", author: "Miriam A.", location: "Paris, France", initial: "M" },
+      { text: "Jardin Mystère is how I imagine the garden of someone I've never met but immediately love. I wear it every morning and my day is different because of it.", author: "Charlotte V.", location: "London, UK", initial: "C" },
+      { text: "The packaging alone deserves its price. But the fragrance inside makes the price irrelevant. This is what luxury means.", author: "Raffaele B.", location: "Milan, Italy", initial: "R" },
+      { text: "I ordered Ambre Absolu as a gift and kept half of it. Now I've ordered three more bottles. ÉCLAT NOIR ruined me for any other house.", author: "Nadia K.", location: "Dubai, UAE", initial: "N" },
+      { text: "Cuir Impérial walks into a room before I do. I've been stopped in three cities and asked what I'm wearing. The answer always pleases me.", author: "James W.", location: "New York, USA", initial: "J" }
+    ];
+
+    const scentMap = {
+      'seductive-evening-wood': { name: 'Velours Noir', price: '€310', desc: 'Your profile calls for the most seductive oud in our collection. Velours Noir is darkness distilled — saffron, black amber, and the rarest Assam oud for an evening that will not be forgotten.' },
+      'seductive-evening-floral': { name: 'Jardin Mystère', price: '€265', desc: 'The clandestine garden at dusk was composed for exactly this moment. Bulgarian rose and iris pallida create an air of romantic intrigue.' },
+      'serene-daily-floral': { name: 'Brume d\'Azur', price: '€240', desc: 'Morning ritual perfected. Sea salt, neroli, and Mysore sandalwood create a fragrance of effortless presence — serene, clear, alive.' },
+      'bold-special-spice': { name: 'Cuir Impérial', price: '€345', desc: 'Command the room. Birch tar, castoreum, and dark musk create a fragrance of exceptional authority for moments that matter.' },
+      'mysterious-travel-amber': { name: 'Ambre Absolu', price: '€295', desc: 'Mystery wrapped in warmth. Atlantic ambergris and Tahitian vanilla absolute carry you to the ancient trade routes of a world still unexplored.' },
+      default: { name: 'Encens Sacré', price: '€320', desc: 'Sacred smoke and ancient resins. Frankincense, cypriol, and labdanum compose a meditation for those who seek the extraordinary in the everyday.' }
+    };
+
+    // ═══════════════════════════════════════════════
+    //  STATE
+    // ═══════════════════════════════════════════════
+    let cart = [];
+    let testiIndex = 0;
+    let wishlist = new Set();
+    let finderAnswers = {};
+    let currentStep = 1;
+    let activeModalProduct = null;
+    let selectedSize = '100ml';
+
+    // ═══════════════════════════════════════════════
+    //  LOADER
+    // ═══════════════════════════════════════════════
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+        initParticles();
+        animateCounters();
+      }, 2200);
+    });
+
+
+    // ═══════════════════════════════════════════════
+    //  PARTICLES
+    // ═══════════════════════════════════════════════
+    function initParticles() {
+      const container = document.getElementById('particles');
+      for (let i = 0; i < 24; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 3 + 1;
+        const op = Math.random() * 0.15 + 0.03;
+        p.style.cssText = `
+        width:${size}px; height:${size}px;
+        left:${Math.random() * 100}%;
+        --op:${op}; --drift:${(Math.random() - 0.5) * 100}px;
+        animation-duration:${Math.random() * 15 + 10}s;
+        animation-delay:${Math.random() * 10}s;
+      `;
+        container.appendChild(p);
+      }
+    }
+
+    // ═══════════════════════════════════════════════
+    //  NAV
+    // ═══════════════════════════════════════════════
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+    });
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileNav.classList.toggle('open');
+      document.body.classList.toggle('nav-open');
+    });
+    document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      mobileNav.classList.remove('open');
+      document.body.classList.remove('nav-open');
+    }));
+
+    // ═══════════════════════════════════════════════
+    //  SCROLL REVEAL
+    // ═══════════════════════════════════════════════
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+    // ═══════════════════════════════════════════════
+    //  PARALLAX
+    // ═══════════════════════════════════════════════
+    window.addEventListener('scroll', () => {
+      const sy = window.scrollY;
+      const imgPanel = document.querySelector('.hero-img-panel img');
+      if (imgPanel) imgPanel.style.transform = `scale(1.04) translateY(${sy * 0.08}px)`;
+      const heroContent = document.querySelector('.hero-content');
+      if (heroContent) heroContent.style.transform = `translateY(${sy * 0.12}px)`;
+    });
+
+    // ═══════════════════════════════════════════════
+    //  COUNTERS
+    // ═══════════════════════════════════════════════
+    function animateCounters() {
+      document.querySelectorAll('.counter').forEach(el => {
+        const target = parseInt(el.dataset.target, 10);
+        let current = 0;
+        const step = target / 50;
+        const timer = setInterval(() => {
+          current = Math.min(current + step, target);
+          el.textContent = Math.round(current);
+          if (current >= target) clearInterval(timer);
+        }, 30);
+      });
+    }
+
+
+    // ═══════════════════════════════════════════════
+    //  COLLECTION GRID
+    // ═══════════════════════════════════════════════
+    const grid = document.getElementById('collectionGrid');
+    fragrances.forEach((f, i) => {
+      const card = document.createElement('div');
+      card.className = 'frag-card reveal';
+      card.dataset.delay = Math.min(i + 1, 6).toString();
+      card.innerHTML = `
+      <div class="frag-card-bg"></div>
+      <div class="frag-card-overlay"></div>
+      <div class="frag-card-inner">
+        <span class="frag-number">0${i + 1}</span>
+        <h3 class="frag-name serif">${f.name}</h3>
+        <p class="frag-family">${f.family}</p>
+        <div class="frag-notes">${f.notes.map(n => `<span class="frag-note">${n}</span>`).join('')}</div>
+        <div class="frag-footer">
+          <div>
+            <span class="frag-price">€${f.price}</span>
+            <div class="frag-size">${f.size} EDP</div>
+          </div>
+          <button class="frag-btn" data-id="${f.id}">Quick View</button>
+        </div>
+      </div>
+    `;
+      grid.appendChild(card);
+      observer.observe(card);
+    });
+
+    // ═══════════════════════════════════════════════
+    //  BESTSELLERS GRID
+    // ═══════════════════════════════════════════════
+    const prodGrid = document.getElementById('prodGrid');
+    bestsellers.forEach((p, i) => {
+      const stars = Array.from({ length: 5 }, (_, j) => `<span class="star${j < p.rating ? '' : ' empty'}">★</span>`).join('');
+      const badgeClass = p.badge === 'New Arrival' ? 'badge-new' : p.badge === 'Low Stock' ? 'badge-low' : 'badge-sold';
+      const bgClass = [ 'p1', 'p2', 'p3', 'p4' ][ i ];
+      const invPct = p.inventory;
+      const card = document.createElement('div');
+      card.className = 'prod-card reveal';
+      card.dataset.delay = (i + 1).toString();
+      card.innerHTML = `
+      <div class="prod-img">
+        <div class="prod-img-bg ${bgClass}"></div>
+        <div class="prod-actions">
+          <button class="prod-action-btn wishlist-btn${wishlist.has(p.id) ? ' active' : ''}" data-id="${p.id}" aria-label="Wishlist">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="${wishlist.has(p.id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button class="prod-action-btn quickview-btn" data-id="${p.id}" aria-label="Quick view">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        ${p.badge ? `<span class="prod-badge ${badgeClass}">${p.badge}</span>` : ''}
+      </div>
+      <div class="prod-info">
+        <h3 class="prod-name serif">${p.name}</h3>
+        <p class="prod-sub">${p.family} · ${p.size}</p>
+        <div class="prod-stars">${stars} <span style="font-size:.65rem;color:var(--muted);margin-left:6px;">(${p.reviews})</span></div>
+        <div class="prod-bottom">
+          <span class="prod-price">€${p.price}</span>
+          <div class="prod-qty">
+            <button class="qty-btn qty-minus" data-id="${p.id}">−</button>
+            <span class="qty-val" id="qty-${p.id}">1</span>
+            <button class="qty-btn qty-plus" data-id="${p.id}">+</button>
+          </div>
+          <button class="prod-cart-btn" data-id="${p.id}">Add to Cart</button>
+        </div>
+        ${invPct < 50 ? `<div class="inventory-bar-wrap"><p class="inventory-label">Only ${invPct > 0 ? Math.ceil(invPct / 10) : 0} left</p><div class="inventory-bar"><div class="inventory-fill" style="width:${invPct}%"></div></div></div>` : ''}
+      </div>
+    `;
+      prodGrid.appendChild(card);
+      observer.observe(card);
+    });
+
+    // ═══════════════════════════════════════════════
+    //  TESTIMONIALS
+    // ═══════════════════════════════════════════════
+    const testiTrack = document.getElementById('testiTrack');
+    const testiDots = document.getElementById('testiDots');
+    testimonials.forEach((t, i) => {
+      const card = document.createElement('div');
+      card.className = 'testi-card';
+      card.innerHTML = `
+      <div class="testi-quote-icon">"</div>
+      <p class="testi-text serif">${t.text}</p>
+      <div class="testi-author">
+        <div class="testi-avatar">${t.initial}</div>
+        <div>
+          <p class="testi-name">${t.author}</p>
+          <p class="testi-loc">${t.location}</p>
+        </div>
+      </div>
+    `;
+      testiTrack.appendChild(card);
+      const dot = document.createElement('div');
+      dot.className = 'testi-dot' + (i === 0 ? ' active' : '');
+      dot.addEventListener('click', () => goToTesti(i));
+      testiDots.appendChild(dot);
+    });
+
+    function goToTesti(idx) {
+      testiIndex = Math.max(0, Math.min(idx, testimonials.length - 1));
+      const cardW = testiTrack.children[ 0 ].offsetWidth + 24;
+      testiTrack.style.transform = `translateX(-${testiIndex * cardW}px)`;
+      document.querySelectorAll('.testi-dot').forEach((d, i) => d.classList.toggle('active', i === testiIndex));
+    }
+    document.getElementById('testiNext').addEventListener('click', () => goToTesti(testiIndex + 1));
+    document.getElementById('testiPrev').addEventListener('click', () => goToTesti(testiIndex - 1));
+
+    // Touch swipe for testimonials
+    let tsX = 0;
+    testiTrack.addEventListener('touchstart', e => { tsX = e.touches[ 0 ].clientX; });
+    testiTrack.addEventListener('touchend', e => {
+      const dx = tsX - e.changedTouches[ 0 ].clientX;
+      if (Math.abs(dx) > 50) goToTesti(testiIndex + (dx > 0 ? 1 : -1));
+    });
+
+    // ═══════════════════════════════════════════════
+    //  CART
+    // ═══════════════════════════════════════════════
+    function getAllProducts() { return [ ...fragrances, ...bestsellers ]; }
+
+    function addToCart(id, qty = 1) {
+      const prod = getAllProducts().find(p => p.id === id);
+      if (!prod) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += qty;
+      else cart.push({ ...prod, qty });
+      updateCartUI();
+      showToast(`${prod.name} added to your selection`);
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(c => c.id !== id);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((s, c) => s + c.qty, 0);
+      document.getElementById('cartCount').textContent = count;
+      const items = document.getElementById('cartItems');
+      const footer = document.getElementById('cartFooter');
+      if (cart.length === 0) {
+        items.innerHTML = '<p class="cart-empty">Your cart is empty.<br>Allow yourself something extraordinary.</p>';
+        footer.style.display = 'none';
+      } else {
+        items.innerHTML = cart.map(c => `
+        <div class="cart-item">
+          <img class="cart-item-img" src="${c.image}" alt="${c.name}">
+          <div class="cart-item-info">
+            <p class="cart-item-name serif">${c.name}</p>
+            <p class="cart-item-sub">${c.family} · ${c.size} · Qty ${c.qty}</p>
+            <div class="cart-item-row">
+              <span class="cart-item-price">€${c.price * c.qty}</span>
+              <button class="cart-item-remove" data-id="${c.id}">Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+        const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+        document.getElementById('cartTotal').textContent = `€${total}`;
+        footer.style.display = 'block';
+        items.querySelectorAll('.cart-item-remove').forEach(btn => {
+          btn.addEventListener('click', () => removeFromCart(+btn.dataset.id));
+        });
+      }
+    }
+
+    document.getElementById('cartBtn').addEventListener('click', () => {
+      document.getElementById('cartOverlay').classList.add('open');
+      document.getElementById('cartDrawer').classList.add('open');
+      document.body.classList.add('nav-open');
+    });
+    function closeCart() {
+      document.getElementById('cartOverlay').classList.remove('open');
+      document.getElementById('cartDrawer').classList.remove('open');
+      document.body.classList.remove('nav-open');
+    }
+    document.getElementById('cartClose').addEventListener('click', closeCart);
+    document.getElementById('cartOverlay').addEventListener('click', e => { if (e.target === document.getElementById('cartOverlay')) closeCart(); });
+
+    // ═══════════════════════════════════════════════
+    //  MODAL
+    // ═══════════════════════════════════════════════
+    const modalImages = {
+      1: 'images/Velvet-noir.png',
+      2: 'images/Jardin-mystère.png',
+      3: 'images/Golden-ember.png',
+      4: 'images/Midnight-oud.png',
+      5: 'images/Sahara-essence.png',
+      6: 'images/Ivory-bloom.png',
+    };
+
+    function openModal(id) {
+      const prod = getAllProducts().find(p => p.id === id);
+      if (!prod) return;
+      activeModalProduct = prod;
+      selectedSize = '100ml';
+      const overlay = document.getElementById('modalOverlay');
+      document.getElementById('modalSub').textContent = prod.family;
+      document.getElementById('modalTitle').textContent = prod.name;
+      document.getElementById('modalPrice').textContent = `€${prod.price}`;
+      document.getElementById('modalDesc').textContent = prod.desc;
+      const imgEl = document.getElementById('modalImg');
+      const imgUrl = modalImages[ prod.id ] || modalImages[ 1 ];
+      imgEl.style.background = `url('${imgUrl}') center/cover no-repeat`;
+      imgEl.innerHTML = '';
+      document.getElementById('modalNotes').innerHTML = prod.notes.map(n => `<span class="modal-note">${n}</span>`).join('');
+      document.getElementById('modalSizes').innerHTML = [ '50ml', '100ml', '200ml' ].map(s =>
+        `<button class="size-btn${s === '100ml' ? ' active' : ''}" data-size="${s}">${s}</button>`
+      ).join('');
+      document.querySelectorAll('.size-btn').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('.size-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active'); selectedSize = b.dataset.size;
+      }));
+      overlay.classList.add('open');
+      document.body.classList.add('nav-open');
+    }
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.body.classList.remove('nav-open');
+    }
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target === document.getElementById('modalOverlay')) closeModal(); });
+    document.getElementById('modalAddBtn').addEventListener('click', () => {
+      if (activeModalProduct) { addToCart(activeModalProduct.id); closeModal(); }
+    });
+
+    // ═══════════════════════════════════════════════
+    //  PRODUCT INTERACTIONS
+    // ═══════════════════════════════════════════════
+    document.addEventListener('click', e => {
+      // Quick view
+      if (e.target.closest('.quickview-btn') || e.target.closest('.frag-btn')) {
+        const btn = e.target.closest('[data-id]');
+        if (btn) openModal(+btn.dataset.id);
+      }
+      // Add to cart from grid
+      if (e.target.closest('.prod-cart-btn')) {
+        const btn = e.target.closest('.prod-cart-btn');
+        const id = +btn.dataset.id;
+        const qtyEl = document.getElementById('qty-' + id);
+        const qty = qtyEl ? +qtyEl.textContent : 1;
+        addToCart(id, qty);
+      }
+      // Qty
+      if (e.target.closest('.qty-plus')) {
+        const id = e.target.closest('.qty-plus').dataset.id;
+        const el = document.getElementById('qty-' + id);
+        if (el) el.textContent = +el.textContent + 1;
+      }
+      if (e.target.closest('.qty-minus')) {
+        const id = e.target.closest('.qty-minus').dataset.id;
+        const el = document.getElementById('qty-' + id);
+        if (el && +el.textContent > 1) el.textContent = +el.textContent - 1;
+      }
+      // Wishlist
+      if (e.target.closest('.wishlist-btn')) {
+        const btn = e.target.closest('.wishlist-btn');
+        const id = +btn.dataset.id;
+        if (wishlist.has(id)) { wishlist.delete(id); btn.classList.remove('active'); btn.querySelector('svg').setAttribute('fill', 'none'); }
+        else { wishlist.add(id); btn.classList.add('active'); btn.querySelector('svg').setAttribute('fill', 'currentColor'); showToast('Added to your wishlist'); }
+      }
+    });
+
+    // ═══════════════════════════════════════════════
+    //  SCENT FINDER
+    // ═══════════════════════════════════════════════
+    document.querySelectorAll('.finder-option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        const parent = opt.closest('.finder-step');
+        parent.querySelectorAll('.finder-option').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+        const step = currentStep;
+        finderAnswers[ step ] = opt.dataset.value;
+        setTimeout(() => {
+          if (step < 3) {
+            document.getElementById(`step${step}`).classList.remove('active');
+            currentStep++;
+            document.getElementById(`step${currentStep}`).classList.add('active');
+          } else {
+            document.querySelectorAll('.finder-step').forEach(s => s.style.display = 'none');
+            showResult();
+          }
+        }, 400);
+      });
+    });
+
+    function showResult() {
+      const key = `${finderAnswers[ 1 ]}-${finderAnswers[ 2 ]}-${finderAnswers[ 3 ]}`;
+
+      const result = scentMap[ key ] || scentMap.default;
+
+      document.getElementById('resultName').textContent = result.name;
+      document.getElementById('resultDesc').textContent = result.desc;
+      document.getElementById('resultPrice').textContent = result.price;
+
+      const prod = fragrances.find(
+        f => f.name === result.name
+      );
+
+      if (prod) {
+        document.getElementById('resultImage').src = prod.image;
+        document.getElementById('resultImage').alt = prod.name;
+      }
+
+      const res = document.getElementById('finderResult');
+
+      res.classList.add('show');
+
+      document.getElementById('resultCartBtn').onclick = () => {
+        if (prod) {
+          addToCart(prod.id);
+        } else {
+          showToast('Added to cart');
+        }
+      };
+    }
+
+    document.getElementById('restartFinder').addEventListener('click', () => {
+      finderAnswers = {}; currentStep = 1;
+      document.getElementById('finderResult').classList.remove('show');
+      document.querySelectorAll('.finder-step').forEach((s, i) => {
+        s.style.display = ''; s.classList.toggle('active', i === 0);
+      });
+      document.querySelectorAll('.finder-option').forEach(o => o.classList.remove('selected'));
+    });
+
+    // ═══════════════════════════════════════════════
+    //  SEARCH
+    // ═══════════════════════════════════════════════
+    document.getElementById('searchBtn').addEventListener('click', () => {
+      document.getElementById('searchOverlay').classList.add('open');
+      setTimeout(() => document.getElementById('searchInput').focus(), 100);
+    });
+    document.getElementById('searchClose').addEventListener('click', () => document.getElementById('searchOverlay').classList.remove('open'));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.getElementById('searchOverlay').classList.remove('open');
+        closeModal();
+        closeCart();
+        if (typeof closeCheckoutModal === 'function') closeCheckoutModal();
+      }
+    });
+    document.querySelectorAll('.search-tag').forEach(tag => {
+      tag.addEventListener('click', () => {
+        document.getElementById('searchInput').value = tag.textContent;
+        showToast(`Showing results for "${tag.textContent}"`);
+        setTimeout(() => document.getElementById('searchOverlay').classList.remove('open'), 600);
+      });
+    });
+
+    // ═══════════════════════════════════════════════
+    //  NEWSLETTER
+    // ═══════════════════════════════════════════════
+    document.getElementById('nlSubmit').addEventListener('click', () => {
+      const val = document.getElementById('nlInput').value;
+      if (val && val.includes('@')) {
+        showToast('Welcome to the Inner Circle. Expect the extraordinary.');
+        document.getElementById('nlInput').value = '';
+      } else {
+        showToast('Please enter a valid email address.');
+      }
+    });
+
+    // ═══════════════════════════════════════════════
+    //  TOAST
+    // ═══════════════════════════════════════════════
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    // CHECKOUT
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const shippingMethod = document.getElementById('shippingMethod');
+    const checkoutItems = document.getElementById('checkoutItems');
+    const subtotalEl = document.getElementById('subtotal');
+    const shippingCostEl = document.getElementById('shippingCost');
+    const grandTotalEl = document.getElementById('grandTotal');
+
+    function getShippingCost() {
+      return Number(shippingMethod.value || 25);
+    }
+
+    function renderCheckoutSummary() {
+      checkoutItems.innerHTML = '';
+      let subtotal = 0;
+      cart.forEach(item => {
+        subtotal += item.price * item.qty;
+        checkoutItems.innerHTML += `
+        <div class="checkout-item">
+          <img src="${item.image}" alt="${item.name}">
+          <div>
+            <h4>${item.name}</h4>
+            <p>Qty: ${item.qty}</p>
+          </div>
+          <span>€${item.price * item.qty}</span>
+        </div>
+      `;
+      });
+
+      const shipping = getShippingCost();
+      subtotalEl.textContent = `€${subtotal}`;
+      shippingCostEl.textContent = `€${shipping}`;
+      grandTotalEl.textContent = `€${subtotal + shipping}`;
+    }
+
+    const checkoutOverlay = document.getElementById('checkoutOverlay');
+    const checkoutClose = document.getElementById('checkoutClose');
+
+    function showCheckoutModal() {
+      closeCart();
+      renderCheckoutSummary();
+      checkoutOverlay.classList.add('open');
+      document.body.classList.add('nav-open');
+    }
+
+    function closeCheckoutModal() {
+      checkoutOverlay.classList.remove('open');
+      document.body.classList.remove('nav-open');
+    }
+
+    checkoutBtn.addEventListener('click', e => {
+      e.preventDefault();
+      showCheckoutModal();
+    });
+
+    checkoutClose.addEventListener('click', closeCheckoutModal);
+    checkoutOverlay.addEventListener('click', e => {
+      if (e.target === checkoutOverlay) closeCheckoutModal();
+    });
+
+    shippingMethod.addEventListener('change', renderCheckoutSummary);
+
+    document.getElementById('checkoutForm').addEventListener('submit', e => {
+      e.preventDefault();
+      cart = [];
+      updateCartUI();
+      checkoutOverlay.classList.remove('open');
+      document.body.classList.remove('nav-open');
+      document.querySelector('.checkout-container').innerHTML = `
+      <div class="order-success">
+        <h1>Order Confirmed</h1>
+        <p>Thank you for choosing Maison ÉCLAT NOIR.</p>
+        <p>Our fragrance consultant will contact you shortly.</p>
+        <a href="eclat-noir-light.html">Continue Shopping</a>
+      </div>
+    `;
+      showToast('Order confirmed. Merci.');
+    });
+
+    // Init
+    updateCartUI();
+  </script>
+</body>
+
+</html>
